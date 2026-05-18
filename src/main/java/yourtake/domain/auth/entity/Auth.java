@@ -1,0 +1,33 @@
+package yourtake.domain.auth.entity;
+
+import jakarta.persistence.*;
+import lombok.*;
+import yourtake.domain.user.entity.User;
+
+import java.time.LocalDateTime;
+
+@Entity
+@Table(name = "auths")
+@Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@AllArgsConstructor
+@Builder
+public class Auth {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
+
+    @Column(nullable = false, length = 500)
+    private String token;
+
+    @Column(nullable = false)
+    private LocalDateTime expiredAt;
+
+    @Column(nullable = false)
+    private LocalDateTime createdAt;
+}
